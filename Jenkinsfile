@@ -1,9 +1,14 @@
 pipeline {
   agent any
+  environment {
+    NEW_VERSION = '1.3.0'
+  }
   stages {
-        stage('Build') {
-      when { expression { env.BUILD_NUMBER.toInteger() % 2 == 0 } }
-      steps { echo 'building the application...' }
+    stage('Build') {
+      steps {
+        echo 'building the application...'
+        echo "version: ${NEW_VERSION}"
+      }
     }
     stage('Test') {
       steps { echo 'testing the application...' }
